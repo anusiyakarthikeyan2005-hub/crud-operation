@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Mark</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="table">
+            
+        </tbody>
+    </table>
+
+    <script>
+    async function data() {
+        const response = await fetch("/data")
+        const data = await response.json()
+
+        const tableData = document.getElementById("table")
+        tableData.innerHTML = ""
+
+        data.forEach(element => {
+            const row = document.createElement("tr")
+
+            row.innerHTML = `
+                <td>${element.name}</td>
+                <td>${element.mark}</td>
+                <td>
+                    <button onclick="edituser('${element._id}')">Edit</button>
+                </td>
+            `
+
+            tableData.appendChild(row)
+        })
+    }
+
+    data()
+
+    function edituser(id){
+        window.location.href=`/edit?id=${id}`
+    }
+    </script>
+
+</body>
+</html>
